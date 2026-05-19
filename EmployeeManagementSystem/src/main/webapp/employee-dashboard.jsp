@@ -10,15 +10,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile - EMS</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
 <nav class="navbar">
-    <span class="brand">Employee Management System</span>
+    <span class="brand">Employee Portal</span>
     <div class="nav-links">
-        <span style="color: #c9d8e8; font-size: 14px;">
+        <span class="nav-user">
             Hello, <c:out value="${sessionScope.username}" />
         </span>
         <a href="${pageContext.request.contextPath}/logout">Sign Out</a>
@@ -27,10 +28,29 @@
 
 <div class="page-wrapper">
     <div class="card card-wide">
-        <h2>My Profile</h2>
+        <div class="dashboard-header">
+            <div class="page-heading">
+                <h2>My Profile</h2>
+                <p>Your current employee record from ems_db.</p>
+            </div>
+        </div>
 
         <c:choose>
             <c:when test="${employee != null}">
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-label">Employee ID</span>
+                        <span class="stat-value">#<c:out value="${employee.id}" /></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Department</span>
+                        <span class="stat-value"><c:out value="${employee.department}" /></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Designation</span>
+                        <span class="stat-value"><c:out value="${employee.designation}" /></span>
+                    </div>
+                </div>
                 <div class="profile-grid">
                     <div class="profile-item">
                         <label>Full Name</label>
@@ -74,7 +94,7 @@
                 </div>
             </c:when>
             <c:otherwise>
-                <p style="color: #7f8c8d;">Profile data could not be loaded.</p>
+                <p class="empty-state">Profile data could not be loaded.</p>
             </c:otherwise>
         </c:choose>
     </div>

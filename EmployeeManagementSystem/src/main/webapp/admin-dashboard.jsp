@@ -16,15 +16,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - EMS</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
 <nav class="navbar">
-    <span class="brand">EMS - Admin</span>
+    <span class="brand">Admin Workspace</span>
     <div class="nav-links">
-        <span style="color: #c9d8e8; font-size: 14px;">
+        <span class="nav-user">
             <c:out value="${sessionScope.username}" />
         </span>
         <a href="${ctx}/logout">Sign Out</a>
@@ -43,8 +44,26 @@
         </c:if>
 
         <div class="dashboard-header">
-            <h2>All Employees</h2>
+            <div class="page-heading">
+                <h2>Employee Records</h2>
+                <p>Add, update, delete, and review employee details from one place.</p>
+            </div>
             <a href="${ctx}/admin?action=showAdd" class="btn btn-primary">Add Employee</a>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-label">Total employees</span>
+                <span class="stat-value"><c:out value="${totalCount}" /></span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Page</span>
+                <span class="stat-value"><c:out value="${currentPage}" /> / <c:out value="${totalPages}" /></span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Sorted by</span>
+                <span class="stat-value"><c:out value="${sortColumn}" /></span>
+            </div>
         </div>
 
         <div class="table-container">
@@ -52,11 +71,26 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th><a href="${ctx}/admin?action=list&sort=name&order=${nameOrder}">Name</a></th>
+                        <th>
+                            <a class="sort-link ${sortColumn eq 'name' ? 'active' : ''}"
+                               href="${ctx}/admin?action=list&sort=name&order=${nameOrder}">
+                                Name <c:if test="${sortColumn eq 'name'}">(<c:out value="${sortOrder}" />)</c:if>
+                            </a>
+                        </th>
                         <th>Email</th>
-                        <th><a href="${ctx}/admin?action=list&sort=department&order=${deptOrder}">Department</a></th>
+                        <th>
+                            <a class="sort-link ${sortColumn eq 'department' ? 'active' : ''}"
+                               href="${ctx}/admin?action=list&sort=department&order=${deptOrder}">
+                                Department <c:if test="${sortColumn eq 'department'}">(<c:out value="${sortOrder}" />)</c:if>
+                            </a>
+                        </th>
                         <th>Designation</th>
-                        <th><a href="${ctx}/admin?action=list&sort=salary&order=${salaryOrder}">Salary</a></th>
+                        <th>
+                            <a class="sort-link ${sortColumn eq 'salary' ? 'active' : ''}"
+                               href="${ctx}/admin?action=list&sort=salary&order=${salaryOrder}">
+                                Salary <c:if test="${sortColumn eq 'salary'}">(<c:out value="${sortOrder}" />)</c:if>
+                            </a>
+                        </th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -64,7 +98,7 @@
                 <c:choose>
                     <c:when test="${employees == null || employees.isEmpty()}">
                         <tr>
-                            <td colspan="7" style="text-align: center; color: #7f8c8d; padding: 28px;">
+                            <td colspan="7" class="empty-state">
                                 No employees found. Add one to get started.
                             </td>
                         </tr>
@@ -72,19 +106,26 @@
                     <c:otherwise>
                         <c:forEach var="emp" items="${employees}" varStatus="status">
                             <tr>
-                                <td style="color: #adb5bd;">
+                                <td class="muted">
                                     <c:out value="${serialStart + status.index + 1}" />
                                 </td>
-                                <td><strong><c:out value="${emp.name}" /></strong></td>
-                                <td style="color: #7f8c8d;"><c:out value="${emp.email}" /></td>
+                                <td>
+                                    <span class="employee-name">
+                                        <strong><c:out value="${emp.name}" /></strong>
+                                        <span>ID #<c:out value="${emp.id}" /></span>
+                                    </span>
+                                </td>
+                                <td class="muted"><c:out value="${emp.email}" /></td>
                                 <td><c:out value="${emp.department}" /></td>
                                 <td><c:out value="${emp.designation}" /></td>
                                 <td>INR <c:out value="${emp.salary}" /></td>
                                 <td>
-                                    <a href="${ctx}/admin?action=showEdit&id=${emp.id}" class="btn btn-secondary btn-sm">Edit</a>
-                                    <a href="${ctx}/admin?action=delete&id=${emp.id}"
-                                       class="btn btn-danger btn-sm"
-                                       onclick="return confirm('Delete this employee record?');">Delete</a>
+                                    <div class="row-actions">
+                                        <a href="${ctx}/admin?action=showEdit&id=${emp.id}" class="btn btn-secondary btn-sm">Edit</a>
+                                        <a href="${ctx}/admin?action=delete&id=${emp.id}"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Delete this employee record?');">Delete</a>
+                                    </div>
                                 </td>
                             </tr>
                         </c:forEach>

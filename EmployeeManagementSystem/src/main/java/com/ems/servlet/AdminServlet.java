@@ -126,11 +126,12 @@ public class AdminServlet extends HttpServlet {
         int offset = (page - 1) * PAGE_SIZE;
         List<Employee> employees = dao.getEmployeesPaginated(offset, PAGE_SIZE, sortColumn, sortOrder);
         int totalCount = dao.getTotalEmployeeCount();
-        int totalPages = (int) Math.ceil((double) totalCount / PAGE_SIZE);
+        int totalPages = Math.max(1, (int) Math.ceil((double) totalCount / PAGE_SIZE));
 
         req.setAttribute("employees", employees);
         req.setAttribute("currentPage", page);
         req.setAttribute("totalPages", totalPages);
+        req.setAttribute("totalCount", totalCount);
         req.setAttribute("sortColumn", sortColumn == null ? "name" : sortColumn);
         req.setAttribute("sortOrder", sortOrder == null ? "ASC" : sortOrder.toUpperCase());
         req.setAttribute("pageSize", PAGE_SIZE);
@@ -146,9 +147,7 @@ public class AdminServlet extends HttpServlet {
         Employee employee = buildEmployeeFromRequest(req);
         int newId = dao.addEmployee(employee);
         if (newId > 0) {
-            String subject = "EMS: Employee Created";
-            String body = "Your employee profile has been created in the system.";
-            EmailUtil.sendEmail(employee.getEmail(), subject, body);
+            EmailUtil.sendEmployeeCreatedEmail(employee);
             resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=added");
             return;
         }
@@ -194,9 +193,7 @@ public class AdminServlet extends HttpServlet {
         employee.setId(id);
 
         if (dao.updateEmployee(employee)) {
-            String subject = "EMS: Employee Updated";
-            String body = "Your employee profile has been updated in the system.";
-            EmailUtil.sendEmail(employee.getEmail(), subject, body);
+            EmailUtil.sendEmployeeUpdatedEmail(employee);
             resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=updated");
             return;
         }
@@ -224,14 +221,19 @@ public class AdminServlet extends HttpServlet {
 
     private Employee buildEmployeeFromRequest(HttpServletRequest req) {
         Employee employee = new Employee();
-        employee.setName(req.getParameter("name"));
-        employee.setEmail(req.getParameter("email"));
-        employee.setDepartment(req.getParameter("department"));
-        employee.setDesignation(req.getParameter("designation"));
+        employee.setName(trimParam(req, "name"));
+        employee.setEmail(trimParam(req, "email"));
+        employee.setDepartment(trimParam(req, "department"));
+        employee.setDesignation(trimParam(req, "designation"));
         employee.setSalary(Double.parseDouble(req.getParameter("salary")));
-        employee.setPhone(req.getParameter("phone"));
-        employee.setJoinDate(Date.valueOf(req.getParameter("joinDate")));
+        employee.setPhone(trimParam(req, "phone"));
+        employee.setJoinDate(Date.valueOf(trimParam(req, "joinDate")));
         return employee;
+    }
+
+    private String trimParam(HttpServletRequest req, String name) {
+        String value = req.getParameter(name);
+        return value == null ? "" : value.trim();
     }
 
     private int parseId(String idParam) {

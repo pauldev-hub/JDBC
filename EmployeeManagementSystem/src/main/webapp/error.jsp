@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Error - EMS</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
@@ -13,9 +14,9 @@
 </nav>
 
 <div class="page-wrapper">
-    <div class="card card-form" style="text-align: center;">
-        <h2 style="color: #c0392b;">Something Went Wrong</h2>
-        <p style="color: #7f8c8d; margin: 16px 0;">
+    <div class="card card-form error-card">
+        <h2>Something Went Wrong</h2>
+        <p>
             <%= request.getAttribute("errorMessage") != null
                 ? request.getAttribute("errorMessage")
                 : "An unexpected error occurred." %>

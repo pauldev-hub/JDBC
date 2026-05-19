@@ -27,8 +27,11 @@
 </nav>
 
 <div class="page-wrapper">
-    <div class="card card-form">
-        <h2>Sign In</h2>
+    <div class="card card-form login-card">
+        <div class="login-mark">
+            <h2>Sign in</h2>
+            <span>Use your EMS account to continue.</span>
+        </div>
 
         <% if (request.getAttribute("error") != null) { %>
             <div class="alert alert-error"><%= request.getAttribute("error") %></div>
@@ -47,7 +50,7 @@
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="Enter your password" required>
             </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+            <button type="submit" class="btn btn-primary btn-block">
                 Sign In
             </button>
         </form>
