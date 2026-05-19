@@ -57,10 +57,75 @@ public class EmsDbJdbcManager {
                 employee_id = NULL
             """;
 
+    private static final String SEED_DEMO_EMPLOYEES_SQL = """
+            INSERT INTO employees (name, email, department, designation, salary, phone, join_date)
+            VALUES
+                ('Aarav Mehta', 'aarav.mehta@ems.local', 'Engineering', 'Software Engineer', 82000.00, '9876501001', '2023-04-10'),
+                ('Ananya Rao', 'ananya.rao@ems.local', 'Human Resources', 'HR Executive', 56000.00, '9876501002', '2022-11-18'),
+                ('Kabir Sinha', 'kabir.sinha@ems.local', 'Finance', 'Accounts Manager', 88000.00, '9876501003', '2021-08-02'),
+                ('Meera Nair', 'meera.nair@ems.local', 'Marketing', 'Marketing Specialist', 68000.00, '9876501004', '2024-01-22'),
+                ('Vivaan Kapoor', 'vivaan.kapoor@ems.local', 'Operations', 'Operations Coordinator', 61000.00, '9876501005', '2023-09-14'),
+                ('Isha Verma', 'isha.verma@ems.local', 'Engineering', 'QA Analyst', 64000.00, '9876501006', '2024-03-05'),
+                ('Arjun Malhotra', 'arjun.malhotra@ems.local', 'Engineering', 'Senior Developer', 110000.00, '9876501007', '2020-06-12'),
+                ('Neha Kulkarni', 'neha.kulkarni@ems.local', 'Finance', 'Payroll Analyst', 72000.00, '9876501008', '2022-02-28'),
+                ('Rohan Das', 'rohan.das@ems.local', 'Marketing', 'Content Strategist', 65000.00, '9876501009', '2023-12-01'),
+                ('Tara Iyer', 'tara.iyer@ems.local', 'Human Resources', 'Recruitment Lead', 84000.00, '9876501010', '2021-05-19'),
+                ('Dev Patel', 'dev.patel@ems.local', 'Engineering', 'Frontend Developer', 78000.00, '9876501011', '2024-05-06'),
+                ('Sana Khan', 'sana.khan@ems.local', 'Operations', 'Logistics Manager', 93000.00, '9876501012', '2020-10-24'),
+                ('Nikhil Joshi', 'nikhil.joshi@ems.local', 'Engineering', 'Backend Developer', 86000.00, '9876501013', '2022-07-11'),
+                ('Priya Menon', 'priya.menon@ems.local', 'Finance', 'Financial Analyst', 76000.00, '9876501014', '2023-01-09'),
+                ('Aditya Bose', 'aditya.bose@ems.local', 'Marketing', 'Brand Manager', 97000.00, '9876501015', '2021-03-16'),
+                ('Kavya Reddy', 'kavya.reddy@ems.local', 'Human Resources', 'Training Coordinator', 62000.00, '9876501016', '2024-02-12'),
+                ('Sahil Gupta', 'sahil.gupta@ems.local', 'Operations', 'Facilities Supervisor', 59000.00, '9876501017', '2023-08-30'),
+                ('Maya Chatterjee', 'maya.chatterjee@ems.local', 'Engineering', 'DevOps Engineer', 104000.00, '9876501018', '2021-12-07'),
+                ('Om Prakash', 'om.prakash@ems.local', 'Finance', 'Tax Consultant', 81000.00, '9876501019', '2022-09-26'),
+                ('Lavanya Pillai', 'lavanya.pillai@ems.local', 'Marketing', 'Digital Marketing Executive', 57000.00, '9876501020', '2024-04-18')
+            ON DUPLICATE KEY UPDATE
+                name = VALUES(name),
+                department = VALUES(department),
+                designation = VALUES(designation),
+                salary = VALUES(salary),
+                phone = VALUES(phone),
+                join_date = VALUES(join_date)
+            """;
+
+    private static final String SEED_DEMO_USERS_SQL = """
+            INSERT INTO users (username, password, role, employee_id)
+            SELECT seed.username, seed.password, 'EMPLOYEE', employees.id
+            FROM (
+                SELECT 'aarav' AS username, 'aarav123' AS password, 'aarav.mehta@ems.local' AS email
+                UNION ALL SELECT 'ananya', 'ananya123', 'ananya.rao@ems.local'
+                UNION ALL SELECT 'kabir', 'kabir123', 'kabir.sinha@ems.local'
+                UNION ALL SELECT 'meera', 'meera123', 'meera.nair@ems.local'
+                UNION ALL SELECT 'vivaan', 'vivaan123', 'vivaan.kapoor@ems.local'
+                UNION ALL SELECT 'isha', 'isha123', 'isha.verma@ems.local'
+                UNION ALL SELECT 'arjun', 'arjun123', 'arjun.malhotra@ems.local'
+                UNION ALL SELECT 'neha', 'neha123', 'neha.kulkarni@ems.local'
+                UNION ALL SELECT 'rohan', 'rohan123', 'rohan.das@ems.local'
+                UNION ALL SELECT 'tara', 'tara123', 'tara.iyer@ems.local'
+                UNION ALL SELECT 'dev', 'dev123', 'dev.patel@ems.local'
+                UNION ALL SELECT 'sana', 'sana123', 'sana.khan@ems.local'
+                UNION ALL SELECT 'nikhil', 'nikhil123', 'nikhil.joshi@ems.local'
+                UNION ALL SELECT 'priya', 'priya123', 'priya.menon@ems.local'
+                UNION ALL SELECT 'aditya', 'aditya123', 'aditya.bose@ems.local'
+                UNION ALL SELECT 'kavya', 'kavya123', 'kavya.reddy@ems.local'
+                UNION ALL SELECT 'sahil', 'sahil123', 'sahil.gupta@ems.local'
+                UNION ALL SELECT 'maya', 'maya123', 'maya.chatterjee@ems.local'
+                UNION ALL SELECT 'om', 'om123', 'om.prakash@ems.local'
+                UNION ALL SELECT 'lavanya', 'lavanya123', 'lavanya.pillai@ems.local'
+            ) seed
+            JOIN employees ON employees.email = seed.email
+            ON DUPLICATE KEY UPDATE
+                password = VALUES(password),
+                role = 'EMPLOYEE',
+                employee_id = VALUES(employee_id)
+            """;
+
     // ---------------------------------------------------------------------
     // EDIT THIS SQL SECTION
     // Uncomment one executeDirectSql(...) line in runEditableSqlSection()
     // or change the SQL strings below to add, update, delete, or view records.
+    // The seedDemoEmployees() method below populates 20 demo employee records.
     // ---------------------------------------------------------------------
 
     private static final String ADD_EMPLOYEE_SQL = """
@@ -96,6 +161,7 @@ public class EmsDbJdbcManager {
         try {
             createDatabaseAndTables();
             updateAdminPassword();
+            seedDemoEmployees();
             runEditableSqlSection();
             System.out.println("[EmsDbJdbcManager] Completed successfully.");
         } catch (SQLException e) {
@@ -129,6 +195,16 @@ public class EmsDbJdbcManager {
     public static void updateAdminPassword() throws SQLException {
         executeDirectSql(UPDATE_ADMIN_PASSWORD_SQL);
         System.out.println("[EmsDbJdbcManager] Admin password is set to pratyush123.");
+    }
+
+    /**
+     * Inserts or updates 20 demo employees and creates matching employee login users.
+     * @throws SQLException if a database error occurs
+     */
+    public static void seedDemoEmployees() throws SQLException {
+        executeDirectSql(SEED_DEMO_EMPLOYEES_SQL);
+        executeDirectSql(SEED_DEMO_USERS_SQL);
+        System.out.println("[EmsDbJdbcManager] Demo employee records and employee users are ready.");
     }
 
     /**
