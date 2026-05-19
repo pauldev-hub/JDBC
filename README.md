@@ -234,7 +234,7 @@ This project is open-source and available under the MIT License.
 
 ## 👨‍💻 Author
 
-**Paul Dev Hub**  
+**Pratyush Paul**  
 GitHub: [@pauldev-hub](https://github.com/pauldev-hub)
 
 ---
