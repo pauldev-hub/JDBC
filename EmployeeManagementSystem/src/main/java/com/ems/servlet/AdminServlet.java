@@ -11,6 +11,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.sql.Date;
 import java.util.List;
 
@@ -120,8 +122,8 @@ public class AdminServlet extends HttpServlet {
             }
         }
 
-        String sortColumn = req.getParameter("sort");
-        String sortOrder = req.getParameter("order");
+        String sortColumn = normalizeSortColumn(req.getParameter("sort"));
+        String sortOrder = normalizeSortOrder(req.getParameter("order"));
 
         int offset = (page - 1) * PAGE_SIZE;
         List<Employee> employees = dao.getEmployeesPaginated(offset, PAGE_SIZE, sortColumn, sortOrder);
@@ -132,8 +134,8 @@ public class AdminServlet extends HttpServlet {
         req.setAttribute("currentPage", page);
         req.setAttribute("totalPages", totalPages);
         req.setAttribute("totalCount", totalCount);
-        req.setAttribute("sortColumn", sortColumn == null ? "name" : sortColumn);
-        req.setAttribute("sortOrder", sortOrder == null ? "ASC" : sortOrder.toUpperCase());
+        req.setAttribute("sortColumn", sortColumn);
+        req.setAttribute("sortOrder", sortOrder);
         req.setAttribute("pageSize", PAGE_SIZE);
 
         req.getRequestDispatcher("/admin-dashboard.jsp").forward(req, resp);
@@ -147,8 +149,10 @@ public class AdminServlet extends HttpServlet {
         Employee employee = buildEmployeeFromRequest(req);
         int newId = dao.addEmployee(employee);
         if (newId > 0) {
+            employee.setId(newId);
             EmailUtil.sendEmployeeCreatedEmail(employee);
-            resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=added");
+            String encodedName = encodeForRedirect(employee.getName());
+            resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=added&name=" + encodedName);
             return;
         }
 
@@ -194,7 +198,8 @@ public class AdminServlet extends HttpServlet {
 
         if (dao.updateEmployee(employee)) {
             EmailUtil.sendEmployeeUpdatedEmail(employee);
-            resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=updated");
+            String encodedName = encodeForRedirect(employee.getName());
+            resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=updated&name=" + encodedName);
             return;
         }
 
@@ -213,8 +218,21 @@ public class AdminServlet extends HttpServlet {
             return;
         }
 
-        dao.deleteEmployee(id);
-        resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=deleted");
+        Employee employee = dao.getEmployeeById(id);
+        if (employee == null) {
+            req.setAttribute("errorMessage", "Employee not found.");
+            req.getRequestDispatcher("/error.jsp").forward(req, resp);
+            return;
+        }
+
+        if (dao.deleteEmployee(id)) {
+            String encodedName = encodeForRedirect(employee.getName());
+            resp.sendRedirect(req.getContextPath() + "/admin?action=list&msg=deleted&name=" + encodedName);
+            return;
+        }
+
+        req.setAttribute("errorMessage", "Failed to delete employee.");
+        req.getRequestDispatcher("/error.jsp").forward(req, resp);
     }
 
     // --- Helpers ---
@@ -236,6 +254,22 @@ public class AdminServlet extends HttpServlet {
         return value == null ? "" : value.trim();
     }
 
+    private String normalizeSortColumn(String sortColumn) {
+        if (sortColumn == null || sortColumn.isBlank()) {
+            return "name";
+        }
+
+        String normalized = sortColumn.trim().toLowerCase();
+        return switch (normalized) {
+            case "name", "department", "salary" -> normalized;
+            default -> "name";
+        };
+    }
+
+    private String normalizeSortOrder(String sortOrder) {
+        return "DESC".equalsIgnoreCase(sortOrder) ? "DESC" : "ASC";
+    }
+
     private int parseId(String idParam) {
         if (idParam == null) {
             return -1;
@@ -254,5 +288,12 @@ public class AdminServlet extends HttpServlet {
             return false;
         }
         return true;
+    }
+
+    private String encodeForRedirect(String value) {
+        if (value == null) {
+            return "";
+        }
+        return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }
 }

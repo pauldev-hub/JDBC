@@ -79,7 +79,17 @@ public class EmsDbJdbcManager {
                 ('Sahil Gupta', 'sahil.gupta@ems.local', 'Operations', 'Facilities Supervisor', 59000.00, '9876501017', '2023-08-30'),
                 ('Maya Chatterjee', 'maya.chatterjee@ems.local', 'Engineering', 'DevOps Engineer', 104000.00, '9876501018', '2021-12-07'),
                 ('Om Prakash', 'om.prakash@ems.local', 'Finance', 'Tax Consultant', 81000.00, '9876501019', '2022-09-26'),
-                ('Lavanya Pillai', 'lavanya.pillai@ems.local', 'Marketing', 'Digital Marketing Executive', 57000.00, '9876501020', '2024-04-18')
+                ('Lavanya Pillai', 'lavanya.pillai@ems.local', 'Marketing', 'Digital Marketing Executive', 57000.00, '9876501020', '2024-04-18'),
+                ('Reyansh Shah', 'reyansh.shah@ems.local', 'Engineering', 'Cloud Engineer', 99000.00, '9876501021', '2022-04-20'),
+                ('Aditi Banerjee', 'aditi.banerjee@ems.local', 'Finance', 'Budget Analyst', 74000.00, '9876501022', '2023-06-13'),
+                ('Harsh Vardhan', 'harsh.vardhan@ems.local', 'Operations', 'Procurement Lead', 87000.00, '9876501023', '2021-09-03'),
+                ('Simran Kaur', 'simran.kaur@ems.local', 'Human Resources', 'People Operations Specialist', 69000.00, '9876501024', '2024-01-08'),
+                ('Yash Agarwal', 'yash.agarwal@ems.local', 'Marketing', 'SEO Analyst', 63000.00, '9876501025', '2023-11-17'),
+                ('Diya Mukherjee', 'diya.mukherjee@ems.local', 'Engineering', 'Data Engineer', 92000.00, '9876501026', '2022-12-05'),
+                ('Karan Bedi', 'karan.bedi@ems.local', 'Operations', 'Process Analyst', 66000.00, '9876501027', '2024-03-21'),
+                ('Ritika Sharma', 'ritika.sharma@ems.local', 'Finance', 'Audit Associate', 71000.00, '9876501028', '2023-02-14'),
+                ('Manav Khanna', 'manav.khanna@ems.local', 'Engineering', 'Mobile Developer', 85000.00, '9876501029', '2021-07-29'),
+                ('Pooja Desai', 'pooja.desai@ems.local', 'Human Resources', 'Compensation Analyst', 78000.00, '9876501030', '2022-10-10')
             ON DUPLICATE KEY UPDATE
                 name = VALUES(name),
                 department = VALUES(department),
@@ -113,6 +123,16 @@ public class EmsDbJdbcManager {
                 UNION ALL SELECT 'maya', 'maya123', 'maya.chatterjee@ems.local'
                 UNION ALL SELECT 'om', 'om123', 'om.prakash@ems.local'
                 UNION ALL SELECT 'lavanya', 'lavanya123', 'lavanya.pillai@ems.local'
+                UNION ALL SELECT 'reyansh', 'reyansh123', 'reyansh.shah@ems.local'
+                UNION ALL SELECT 'aditi', 'aditi123', 'aditi.banerjee@ems.local'
+                UNION ALL SELECT 'harsh', 'harsh123', 'harsh.vardhan@ems.local'
+                UNION ALL SELECT 'simran', 'simran123', 'simran.kaur@ems.local'
+                UNION ALL SELECT 'yash', 'yash123', 'yash.agarwal@ems.local'
+                UNION ALL SELECT 'diya', 'diya123', 'diya.mukherjee@ems.local'
+                UNION ALL SELECT 'karan', 'karan123', 'karan.bedi@ems.local'
+                UNION ALL SELECT 'ritika', 'ritika123', 'ritika.sharma@ems.local'
+                UNION ALL SELECT 'manav', 'manav123', 'manav.khanna@ems.local'
+                UNION ALL SELECT 'pooja', 'pooja123', 'pooja.desai@ems.local'
             ) seed
             JOIN employees ON employees.email = seed.email
             ON DUPLICATE KEY UPDATE
@@ -125,7 +145,7 @@ public class EmsDbJdbcManager {
     // EDIT THIS SQL SECTION
     // Uncomment one executeDirectSql(...) line in runEditableSqlSection()
     // or change the SQL strings below to add, update, delete, or view records.
-    // The seedDemoEmployees() method below populates 20 demo employee records.
+    // The seedDemoEmployees() method below populates 30 demo employee records.
     // ---------------------------------------------------------------------
 
     private static final String ADD_EMPLOYEE_SQL = """
@@ -198,7 +218,7 @@ public class EmsDbJdbcManager {
     }
 
     /**
-     * Inserts or updates 20 demo employees and creates matching employee login users.
+     * Inserts or updates 30 demo employees and creates matching employee login users.
      * @throws SQLException if a database error occurs
      */
     public static void seedDemoEmployees() throws SQLException {

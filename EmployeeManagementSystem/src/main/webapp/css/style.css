@@ -194,6 +194,86 @@ a:hover {
     border-bottom: 1px solid var(--line-soft);
 }
 
+.sort-panel {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--line-soft);
+    background: #ffffff;
+}
+
+.sort-field {
+    display: grid;
+    gap: 6px;
+    min-width: 190px;
+}
+
+.sort-field label,
+.sort-toggle-title {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.sort-field select {
+    min-height: 38px;
+    padding: 8px 34px 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.sort-toggle {
+    display: grid;
+    gap: 6px;
+}
+
+.sort-toggle-options {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sort-toggle label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sort-toggle label:first-of-type {
+    border-radius: 6px 0 0 6px;
+}
+
+.sort-toggle label:last-of-type {
+    border-radius: 0 6px 6px 0;
+}
+
+.sort-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sort-toggle label.active,
+.sort-toggle label:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #ffffff;
+}
+
 .stats-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -352,6 +432,21 @@ a:hover {
     color: var(--success);
 }
 
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 30;
+    width: min(420px, calc(100vw - 32px));
+    margin: 0;
+    padding: 15px 18px;
+    box-shadow: 0 18px 48px rgba(31, 41, 55, 0.2);
+    text-align: center;
+    transform: translate(-50%, -50%) scale(0.98);
+    pointer-events: none;
+    animation: toast-life 3.8s ease forwards;
+}
+
 .table-container {
     overflow-x: auto;
 }
@@ -471,6 +566,68 @@ tbody tr:hover {
     color: #ffffff;
 }
 
+.confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(17, 24, 39, 0.36);
+}
+
+.confirm-backdrop.is-open {
+    display: flex;
+}
+
+.confirm-dialog {
+    width: min(390px, 100%);
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 24px 70px rgba(17, 24, 39, 0.22);
+    text-align: center;
+    animation: dialog-in 160ms ease-out;
+}
+
+.confirm-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 22px;
+    font-weight: 850;
+}
+
+.confirm-dialog h3 {
+    margin-bottom: 7px;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.confirm-dialog p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.confirm-dialog strong {
+    color: var(--text);
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -532,6 +689,33 @@ footer {
     }
 }
 
+@keyframes toast-life {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.98);
+    }
+    12%, 78% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, -54%) scale(0.98);
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 @media (max-width: 760px) {
     .navbar {
         align-items: flex-start;
@@ -558,6 +742,21 @@ footer {
 
     .dashboard-header .btn {
         width: 100%;
+    }
+
+    .sort-panel {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 16px 22px;
+    }
+
+    .sort-field {
+        min-width: 0;
+    }
+
+    .sort-toggle label {
+        flex: 1;
+        justify-content: center;
     }
 
     .stats-row,

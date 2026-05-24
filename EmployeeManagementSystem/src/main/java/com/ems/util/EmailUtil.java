@@ -19,7 +19,7 @@ import java.util.Properties;
 public class EmailUtil {
 
     // ---- Replace with your real Gmail credentials before running ----
-    private static final String FROM_EMAIL = "ems.app@gmail.com";
+    private static final String FROM_EMAIL = "creative8240@gmail.com";
     private static final String APP_PASSWORD = "ems";
     // ----------------------------------------------------------------
 
